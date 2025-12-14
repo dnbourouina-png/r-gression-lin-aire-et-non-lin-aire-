@@ -1,0 +1,99 @@
+# ===============================
+# Linear Regression on Housing Data
+# ===============================
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+# -------------------------------
+# Load dataset
+# -------------------------------
+# Replace with your file path if needed
+df = pd.read_csv("homework.csv")
+# -------------------------------
+# Simple Linear Regression
+# X = lotsize, Y = price
+# -------------------------------
+X_simple = df[['lotsize']]
+y = df['price']
+simple_model = LinearRegression()
+simple_model.fit(X_simple, y)
+# Predictions
+y_pred_simple = simple_model.predict(X_simple)
+print("Simple Linear Regression")
+print("Intercept:", simple_model.intercept_)
+print("Coefficient (lotsize):", simple_model.coef_[0])
+# -------------------------------
+# Plot: Simple Linear Regression
+# -------------------------------
+plt.figure()
+plt.scatter(df['lotsize'], df['price'])
+plt.plot(df['lotsize'], y_pred_simple)
+plt.xlabel("Lot Size")
+plt.ylabel("Price")
+plt.title("Simple Linear Regression: Price vs Lot Size")
+plt.show()
+# -------------------------------
+# Multiple Linear Regression
+# -------------------------------
+# Select numeric features
+X_multiple = df[['lotsize', 'bedrooms', 'bathrms', 'stories', 'garagepl']]
+multiple_model = LinearRegression()
+multiple_model.fit(X_multiple, y)
+# Predictions
+y_pred_multiple = multiple_model.predict(X_multiple)
+print("\nMultiple Linear Regression")
+print("Intercept:", multiple_model.intercept_)
+print("Coefficients:")
+for feature, coef in zip(X_multiple.columns, multiple_model.coef_):
+    print(feature, ":", coef)
+# -------------------------------
+# Plot: Actual vs Predicted Prices
+# -------------------------------
+plt.figure()
+plt.scatter(y, y_pred_multiple)
+plt.xlabel("Actual Price")
+plt.ylabel("Predicted Price")
+plt.title("Multiple Linear Regression: Actual vs Predicted")
+plt.plot([y.min(), y.max()], [y.min(), y.max()])
+plt.show()
+-----Graphe de la régression linéaire simple  -----------
+X = lotsize, Y = price
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+import pandas as pd
+# Charger les données
+df = pd.read_csv("homework.csv")
+# Variables
+X = df[['lotsize']]
+y = df['price']
+# Modèle
+model = LinearRegression()
+model.fit(X, y)
+# Prédictions
+y_pred = model.predict(X)
+# Tracé du graphe
+plt.figure()
+plt.scatter(df['lotsize'], df['price'])
+plt.plot(df['lotsize'], y_pred)
+plt.xlabel("Lot Size")
+plt.ylabel("Price")
+plt.title("Simple Linear Regression: Price vs Lot Size")
+plt.show()
+---- Graphe de la régression linéaire multiple --------
+# Variables explicatives
+X_multi = df[['lotsize', 'bedrooms', 'bathrms', 'stories', 'garagepl']]
+y = df['price']
+# Modèle
+model_multi = LinearRegression()
+model_multi.fit(X_multi, y)
+# Prédictions
+y_pred_multi = model_multi.predict(X_multi)
+# Tracé du graphe
+plt.figure()
+plt.scatter(y, y_pred_multi)
+plt.plot([y.min(), y.max()], [y.min(), y.max()])
+plt.xlabel("Actual Price")
+plt.ylabel("Predicted Price")
+plt.title("Multiple Linear Regression: Actual vs Predicted")
+plt.show()
